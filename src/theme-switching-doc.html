@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 变量驱动的暗色/亮色主题切换 - 使用文档</title>
+  <style>
+    /* ============================================
+       1. CSS 变量定义 — 亮色主题（默认）
+       ============================================
+       :root 选择器中定义三个核心变量：
+       --color-bg      : 页面/组件背景色
+       --color-text    : 文本颜色
+       --color-primary : 主色调（按钮、链接、强调色）
+    */
+    :root,
+    [data-theme="light"] {
+      --color-bg: #ffffff;
+      --color-text: #1a1a2e;
+      --color-primary: #4361ee;
+    }
+
+    /* ============================================
+       2. CSS 变量定义 — 暗色主题
+       ============================================
+       通过 data-theme="dark" 属性选择器覆盖变量值。
+       只需重新赋值这三个变量，所有使用它们的组件
+       即可自动切换为暗色外观，无需修改任何组件样式。
+    */
+    [data-theme="dark"] {
+      --color-bg: #16213e;
+      --color-text: #e8e8e8;
+      --color-primary: #e94560;
+    }
+
+    /* ============================================
+       3. 全局样式 — 使用变量
+       ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+    }
+
+    /* ============================================
+       文档布局
+       ============================================ */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* 顶部切换栏 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+    }
+
+    /* 主题切换按钮 */
+    .theme-toggle {
+      background-color: var(--color-primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.3s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================
+       文档内容样式
+       ============================================ */
+    .doc-section {
+      margin-bottom: 40px;
+    }
+
+    .doc-section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--color-primary);
+      display: inline-block;
+    }
+
+    .doc-section p {
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    /* 代码块 */
+    pre {
+      background-color: color-mix(in srgb, var(--color-text) 8%, var(--color-bg));
+      border: 1px solid color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      margin: 12px 0 20px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+
+    .inline-code {
+      background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* 变量表格 */
+    .var-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+
+    .var-table th,
+    .var-table td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
+    }
+
+    .var-table th {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .color-swatch {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid color-mix(in srgb, var(--color-text) 20%, var(--color-bg));
+    }
+
+    /* ============================================
+       4. 示例卡片 — 使用 CSS 变量
+       ============================================ */
+    .card-demo-area {
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .card {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      border: 1px solid color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 4px 20px color-mix(in srgb, var(--color-text) 8%, transparent);
+      transition: background-color 0.3s ease, color 0.3s ease,
+                  border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card__badge {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      transition: background-color 0.3s ease;
+    }
+
+    .card__title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card__desc {
+      font-size: 0.92rem;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .card__btn {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.15s ease;
+    }
+
+    .card__btn:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 顶部标题 + 切换按钮 -->
+  <div class="header">
+    <h1>CSS 变量主题切换文档</h1>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换主题">切换为暗色</button>
+  </div>
+
+  <!-- 文档正文 -->
+  <section class="doc-section">
+    <h2>概述</h2>
+    <p>
+      本方案通过三个 CSS 自定义属性（CSS Variables）驱动全站的亮色/暗色主题切换。
+      只需在 <code class="inline-code">&lt;html&gt;</code> 元素上切换
+      <code class="inline-code">data-theme</code> 属性值，即可实现所有组件的主题联动，
+      无需为每个组件编写独立的暗色样式。
+    </p>
+  </section>
+
+  <section class="doc-section">
+    <h2>变量定义</h2>
+    <table class="var-table">
+      <thead>
+        <tr>
+          <th>变量名</th>
+          <th>用途</th>
+          <th>亮色值</th>
+          <th>暗色值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="inline-code">--color-bg</code></td>
+          <td>背景色（页面、卡片等容器背景）</td>
+          <td><span class="color-swatch" style="background:#ffffff"></span>#ffffff</td>
+          <td><span class="color-swatch" style="background:#16213e"></span>#16213e</td>
+        </tr>
+        <tr>
+          <td><code class="inline-code">--color-text</code></td>
+          <td>文本色（正文、标题等文字颜色）</td>
+          <td><span class="color-swatch" style="background:#1a1a2e"></span>#1a1a2e</td>
+          <td><span class="color-swatch" style="background:#e8e8e8"></span>#e8e8e8</td>
+        </tr>
+        <tr>
+          <td><code class="inline-code">--color-primary</code></td>
+          <td>主色调（按钮、链接、强调元素）</td>
+          <td><span class="color-swatch" style="background:#4361ee"></span>#4361ee</td>
+          <td><span class="color-swatch" style="background:#e94560"></span>#e94560</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="doc-section">
+    <h2>CSS 变量声明</h2>
+    <p>在 CSS 中，使用 <code class="inline-code">:root</code> 和 <code class="inline-code">[data-theme]</code> 属性选择器定义两组变量值：</p>
+    <pre><code>/* 亮色主题（默认） */
+:root,
+[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-text: #1a1a2e;
+  --color-primary: #4361ee;
+}
+
+/* 暗色主题 */
+[data-theme="dark"] {
+  --color-bg: #16213e;
+  --color-text: #e8e8e8;
+  --color-primary: #e94560;
+}</code></pre>
+  </section>
+
+  <section class="doc-section">
+    <h2>使用变量</h2>
+    <p>在组件样式中通过 <code class="inline-code">var()</code> 函数引用变量，而非硬编码颜色值：</p>
+    <pre><code>body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.button {
+  background-color: var(--color-primary);
+  color: #fff;
+}</code></pre>
+  </section>
+
+  <section class="doc-section">
+    <h2>切换逻辑</h2>
+    <p>
+      主题切换的核心是修改 <code class="inline-code">&lt;html&gt;</code> 元素的
+      <code class="inline-code">data-theme</code> 属性。切换后，CSS 属性选择器自动匹配新的变量值，
+      所有引用了这些变量的样式将立即更新。
+    </p>
+    <pre><code>// JavaScript 切换逻辑
+const html = document.documentElement;
+
+function toggleTheme() {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+
+  // 可选：持久化到 localStorage
+  localStorage.setItem('theme', next);
+}
+
+// 可选：页面加载时恢复用户偏好
+const saved = localStorage.getItem('theme');
+if (saved) {
+  html.setAttribute('data-theme', saved);
+}</code></pre>
+  </section>
+
+  <section class="doc-section">
+    <h2>示例卡片</h2>
+    <p>以下卡片使用了上述三个 CSS 变量，点击顶部按钮切换主题即可看到效果：</p>
+    <div class="card-demo-area">
+      <div class="card">
+        <span class="card__badge">推荐</span>
+        <h3 class="card__title">CSS 变量主题方案</h3>
+        <p class="card__desc">
+          通过三个 CSS 自定义属性实现全站主题切换，零 JavaScript 样式代码，
+          组件天然支持亮色与暗色模式。维护成本低，扩展性强。
+        </p>
+        <button class="card__btn">了解更多</button>
+      </div>
+    </div>
+    <p>卡片的核心样式代码：</p>
+    <pre><code>.card {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.card__badge,
+.card__btn {
+  background-color: var(--color-primary);
+  color: #fff;
+}</code></pre>
+  </section>
+
+  <section class="doc-section">
+    <h2>最佳实践</h2>
+    <p><strong>1. 所有颜色引用变量</strong> — 组件样式中避免硬编码颜色值（#fff 等极端值除外），确保主题切换时不会遗漏。</p>
+    <p><strong>2. 添加过渡动画</strong> — 对 <code class="inline-code">background-color</code> 和 <code class="inline-code">color</code> 添加 <code class="inline-code">transition</code>，使切换更平滑。</p>
+    <p><strong>3. 持久化用户偏好</strong> — 使用 <code class="inline-code">localStorage</code> 记住用户选择，避免刷新页面后重置。</p>
+    <p><strong>4. 尊重系统偏好</strong> — 可结合 <code class="inline-code">prefers-color-scheme</code> 媒体查询，在用户首次访问时自动匹配系统主题。</p>
+  </section>
+
+</div>
+
+<!-- ============================================
+     5. 切换逻辑 — JavaScript
+     ============================================ -->
+<script>
+  (function () {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+
+    // 页面加载时恢复用户偏好，若无偏好则检测系统主题
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      html.setAttribute('data-theme', saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      html.setAttribute('data-theme', 'dark');
+    }
+
+    function updateButtonText() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      btn.textContent = isDark ? '切换为亮色' : '切换为暗色';
+    }
+
+    updateButtonText();
+
+    btn.addEventListener('click', function () {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateButtonText();
+    });
+  })();
+</script>
+
+</body>
+</html>
